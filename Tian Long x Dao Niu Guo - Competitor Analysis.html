@@ -1,0 +1,750 @@
+<html lang="vi"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tian Long vs Dao Niu Guo - Báo Cáo Chiến Lược &amp; Hành Động</title>
+    <style>
+        :root {
+            /* Brand Color Systems */
+            --tl: #eb6624;
+            --tl-light: #FFF5F0;
+            --tl-mid: #D44D0E;
+            --tl-gold: #D4A843;
+            
+            --dng: #BB2507;
+            --dng-light: #FDF2F0;
+            --dng-mid: #991B02;
+            --dng-blue: #7BAFD4;
+            
+            /* Neutral Colors */
+            --ink: #141414;
+            --ink-2: #3A3A3A;
+            --ink-3: #6B6B6B;
+            --ink-4: #A8A8A8;
+            --border: #E4E1DA;
+            --bg: #FAF9F7;
+            --white: #FFFFFF;
+            
+            /* Alert Colors */
+            --green: #166534; --green-bg: #F0FDF4;
+            --amber: #92400E; --amber-bg: #FFFBEB;
+            --red: #7F1D1D; --red-bg: #FEF2F2;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Arial', sans-serif; background: var(--bg); color: var(--ink-2); font-size: 14px; line-height: 1.7; }
+        
+        .wrap { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+        
+        /* Cấu trúc nhóm Header mới: Giữ trọn vẹn 100% hình ảnh đồ họa */
+        .header-container {
+            background: #141414;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 32px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .cover-image-frame { 
+    background-image: url('https://i.ibb.co/Xr6ggjSJ/616574589-867047216073612-2535751710339142896-n.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain; /* Thay 100% 100% bằng contain để ảnh không bị méo */
+    width: 100%;
+    aspect-ratio: 2048 / 745; /* Giữ tỷ lệ này để khung không bị mất chiều cao */
+    display: block;
+}
+
+        .cover-text-content {
+            padding: 32px 40px;
+            color: #fff;
+        }
+
+        .cover-chip { font-family: 'Arial', sans-serif; font-size: 11px; color: rgba(255,255,255,.45); text-transform: uppercase; letter-spacing: .15em; margin-bottom: 12px; display: block; font-weight: bold; }
+        .cover-h1 { font-family: 'Arial', sans-serif; font-size: 36px; font-weight: 700; line-height: 1.2; margin-bottom: 8px; letter-spacing: -0.01em; }
+        .cover-h1 .tl { color: var(--tl); }
+        .cover-h1 .vs { font-size: 22px; font-weight: bold; color: rgba(255,255,255,.3); margin: 0 10px; }
+        .cover-h1 .dng { color: var(--dng); }
+        .cover-sub-title { font-size: 16px; color: rgba(255,255,255,.85); font-weight: bold; margin-top: 4px; }
+        .cover-desc { max-width: 800px; font-size: 13px; color: rgba(255,255,255,.5); margin-top: 12px; font-style: italic; line-height: 1.6; }
+
+        /* Meta Project Information */
+        .meta-info { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 20px 24px; font-size: 13px; }
+        .meta-item span { color: var(--ink-4); font-family: 'Arial', sans-serif; font-size: 11px; display: block; text-transform: uppercase; font-weight: bold; letter-spacing: 0.05em; }
+        .meta-item strong { color: var(--ink-2); font-weight: 700; }
+
+        /* Premium Table of Contents */
+        .toc-box { background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 28px 32px; margin-bottom: 40px; }
+        .toc-title { font-family: 'Arial', sans-serif; font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 18px; text-transform: uppercase; letter-spacing: 0.03em; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+        .toc-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 40px; }
+        .toc-item { display: flex; align-items: baseline; justify-content: space-between; position: relative; }
+        .toc-link { color: var(--ink-2); text-decoration: none; font-size: 13px; font-weight: 400; transition: color 0.2s ease; display: flex; gap: 8px; }
+        .toc-link:hover { color: var(--tl); }
+        .toc-link span { font-family: 'Arial', sans-serif; color: var(--ink-4); font-size: 12px; font-weight: bold; }
+        .toc-dots { flex-grow: 1; border-bottom: 1px dotted var(--border); margin: 0 8px; position: relative; top: -4px; }
+        .toc-page { font-family: 'Arial', sans-serif; font-size: 12px; color: var(--ink-3); }
+
+        /* Document Grid & Layout */
+        .sec { padding: 48px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 20px; }
+        .sec:last-child { border-bottom: none; }
+        .eyebrow { font-family: 'Arial', sans-serif; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-4); margin-bottom: 6px; display: block; font-weight: bold; }
+        .sec-title { font-family: 'Arial', sans-serif; font-size: 24px; font-weight: 700; color: var(--ink); line-height: 1.3; margin-bottom: 24px; }
+        
+        /* Comparison Cards */
+        .comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+        .card { background: var(--white); border-radius: 6px; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+        .card-header { padding: 14px 20px; color: #fff; font-family: 'Arial', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .05em; display: flex; justify-content: space-between; align-items: center; }
+        .card-header.tl-bg { background: var(--tl); }
+        .card-header.dng-bg { background: var(--dng); }
+        .card-body { padding: 24px; }
+        .card-body p { margin-bottom: 14px; color: var(--ink-2); }
+        .card-body p strong { color: var(--ink); display: block; margin-bottom: 4px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.03em; }
+        .card-body ul { list-style: none; margin-bottom: 16px; }
+        
+        /* Bullet vuông 16px cho phần so sánh thương hiệu */
+        .card-body ul li { position: relative; padding-left: 20px; margin-bottom: 6px; color: var(--ink-2); }
+        .card-body ul li::before { content: "▪"; position: absolute; left: 0; top: 2px; font-size: 16px; line-height: 1; }
+        .card-body .tl-li::before { color: var(--tl); }
+        .card-body .dng-li::before { color: var(--dng); }
+        .card-body p:last-child, .card-body ul:last-child { margin-bottom: 0; }
+
+        /* Sub-channel layout cho phần Marcom phân tách sâu */
+        .sub-channel { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); }
+        .sub-channel:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+        .channel-label { font-family: 'Arial', sans-serif; font-size: 11px; font-weight: 700; color: #fff; background: #333; padding: 2px 6px; border-radius: 3px; display: inline-block; margin-bottom: 8px; text-transform: uppercase; }
+        .tl-bg .channel-label { background: var(--tl-mid); }
+        .dng-bg .channel-label { background: var(--dng-mid); }
+
+        /* Analysis Box & Action Items */
+        .analysis-box { background: var(--white); border-radius: 6px; border: 1px solid var(--border); padding: 24px; margin-top: 24px; }
+        .an-title { font-family: 'Arial', sans-serif; font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+        
+        .action-box { background: var(--tl-light); border-left: 4px solid var(--tl); padding: 20px 24px; margin-top: 16px; border-radius: 0 6px 6px 0; box-shadow: inset 0 0 10px rgba(235,102,36,0.02); }
+        .action-title { font-family: 'Arial', sans-serif; font-size: 11px; color: var(--tl-mid); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 10px; }
+        .action-box ul { list-style: none; }
+        .action-box ul li { position: relative; padding-left: 18px; margin-bottom: 8px; color: var(--ink-2); }
+        .action-box ul li::before { content: "→"; position: absolute; left: 0; top: 0; color: var(--tl); font-weight: bold; font-size: 14px; }
+        .action-box ul li:last-child { margin-bottom: 0; }
+
+        /* TOWS Matrix Specific Layout */
+        .tows-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .tows-cell { background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 24px; margin-bottom: 24px; }
+        .tows-cell h4 { font-family: 'Arial', sans-serif; font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); text-transform: uppercase; }
+        .tows-cell ul { list-style: none; }
+        .tows-cell ul li { position: relative; padding-left: 16px; margin-bottom: 8px; }
+        .tows-cell ul li::before { content: "▪"; position: absolute; left: 0; top: 2px; font-size: 14px; }
+        
+        .tows-cell.s-cell ul li::before { color: var(--green); }
+        .tows-cell.w-cell ul li::before { color: var(--red); }
+        .tows-cell.o-cell ul li::before { color: #1D4ED8; }
+        .tows-cell.t-cell ul li::before { color: #B45309; }
+        
+        .tows-cell.strategy-cell { border-left: 4px solid var(--tl); background: #FAF9F6; }
+        .tows-cell.strategy-cell h4 { color: var(--tl); font-weight: 700; }
+        .tows-cell.strategy-cell ul li::before { color: var(--tl); content: "→"; font-weight: bold; font-size: 14px; top: 0; }
+
+        @media (max-width: 768px) {
+            .comp-grid, .tows-grid, .toc-list { grid-template-columns: 1fr; }
+            .toc-box { padding: 20px; }
+            .meta-info { flex-direction: column; gap: 12px; }
+            .cover-text-content { padding: 24px 20px; }
+            .cover-h1 { font-size: 28px; }
+            .tows-cell { margin-bottom: 24px; }
+        }
+    </style>
+</head>
+<body contenteditable="true">
+
+<div class="wrap">
+
+    <div class="header-container">
+        <div class="cover-image-frame"></div>
+        
+        <div class="cover-text-content">
+            <span class="cover-chip">Aladdin JSC • competitor analysis • 05/2026</span>
+            <h1 class="cover-h1">
+                <span class="tl">TIAN LONG</span><span class="vs">vs</span><span class="dng">Dao Niu Guo</span>
+            </h1>
+            <div class="cover-sub-title">Báo Cáo Đánh Giá Hiện Trạng Marketing &amp; Kế Hoạch Hành Động</div>
+            <div class="cover-desc">Phân tích chuyên sâu dữ liệu thực tế: Dịch vụ, Quy mô vị trí, Sản phẩm, Chiến lược giá, Quảng cáo - Khuyến Mãi và Hoạch định chiến lược TOWS tối ưu năng lực cạnh tranh.</div>
+        </div>
+    </div>
+
+    <div class="meta-info">
+        <div class="meta-item">
+            <span>Dự án / PROJECT:</span>
+            <strong>Nâng Cấp Toàn Diện Thương Hiệu TIAN LONG</strong></div>
+        <div class="meta-item">
+            <span>KHU VỰC thực hiện / REGION:</span>
+            <strong>ALADDIN MIỀN NAM</strong></div>
+        <div class="meta-item">
+            <span>Người phụ trách / PIC:</span>
+            <strong>Hồng Duyên</strong></div>
+        <div class="meta-item">
+            <span><br></span></div>
+    </div>
+
+    <div class="toc-box">
+        <div class="toc-title">Mục lục báo cáo</div>
+        <ul class="toc-list">
+            <li class="toc-item">
+                <a href="#sec-operation" class="toc-link"><span>01.</span>Dịch Vụ, Quy Trình &amp; Điểm Chạm Tại Nhà Hàng</a>
+                <div class="toc-dots"></div>
+                <div class="toc-page"><br></div>
+            </li>
+            <li class="toc-item">
+                <a href="#sec-landscape" class="toc-link"><span>02.</span> Quy Mô &amp; Mạng Lưới Phân Bố&nbsp;</a>
+                <div class="toc-dots"></div>
+                <div class="toc-page"><br></div>
+            </li>
+            <li class="toc-item">
+                <a href="#sec-product" class="toc-link"><span>03.</span> Sản Phẩm &amp; Câu Chuyện Thương Hiệu&nbsp;</a>
+                <div class="toc-dots"></div>
+                <div class="toc-page"><br></div>
+            </li>
+            <li class="toc-item">
+                <a href="#sec-pricing" class="toc-link"><span>04.</span> Chiến Lược Giá&nbsp;</a>
+                <div class="toc-dots"></div>
+                <div class="toc-page"><br></div>
+            </li>
+            <li class="toc-item">
+                <a href="#sec-promotions" class="toc-link"><span>05.</span> Chương Trình Khuyến Mãi&nbsp;</a>
+                <div class="toc-dots"></div>
+                <div class="toc-page"><br></div>
+            </li>
+            <li class="toc-item">
+                <a href="#sec-marcom" class="toc-link"><span>06.</span> Kênh Truyền Thông&nbsp;</a>
+                <div class="toc-dots"></div>
+                <div class="toc-page"><br></div>
+            </li>
+            <li class="toc-item">
+                <a href="#sec-tows" class="toc-link"><span>07.</span> Hoạch Định Chiến Lược TOWS Matrix</a>
+                <div class="toc-dots"></div>
+                <div class="toc-page"><br></div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="sec" id="sec-operation">
+        <span class="eyebrow">01 • OperationS &amp; Touchpoints</span>
+        <h2 class="sec-title">Dịch Vụ, Quy Trình &amp; Điểm Chạm Tại Nhà Hàng</h2>
+        
+        <div class="comp-grid">
+            <div class="card">
+                <div class="card-header tl-bg">
+                    <span>TIAN LONG</span>
+                    <span><br></span>
+                </div>
+                <div class="card-body">
+                    <p><strong>Nhân sự &amp; Phục vụ:</strong></p>
+                    <ul style="margin: 0px;">
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Có quy trình 6 bước phục vụ chuẩn&nbsp;</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Hỗ trợ nhúng bò cho khách hàng&nbsp;</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Hát, tặng bánh&nbsp; và decor sinh nhật&nbsp;</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Nhân sự trực 4-5 bàn/ nhân viên, đa số (trên 70%) là sinh viên làm thêm, chưa có kinh nghiệm, còn thụ động, phản ứng chậm khi phục vụ chưa đồng đều tại các chi nhánh&nbsp;</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Quản lý - Nhân viên chưa có thăm hỏi khách trong bàn chưa đạt 100%, chưa có sự đồng đều tại các chi nhánh Hệ thống đặt bàn đa dạng các kênh: trực tiếp, app, zalo, web,...&nbsp;</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Việc ghi nhận checkin Google CHƯA có quà tặng, tuy nhiên có tặng trái cây khi khách vào bàn&nbsp;</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Có tặng băng sa, quầy nước chấm miễn phí, tráng miệng miễn phí, không có các món dùng kèm tính tiền Lễ tân</li>
+                    </ul>
+                    <p><strong>Quy trình vận hành:</strong></p>
+                    <ul style="margin: 0px;">
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Hệ thống đặt bàn chỉn chu, phản hồi nhanh. Tốc độ lên món đạt chuẩn 5-10 phút.&nbsp;</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Bộ phận CRM chăm sóc khách hàng sau bữa ăn qua Zalo rất sát sao và nhiệt tình. Điểm hạn chế là tần suất nhân viên hỏi thăm trực tiếp cảm nhận của khách tại bàn chưa nhiều.</li>
+                    </ul>
+                    <p><strong>Không gian &amp; POSM:</strong></p>
+                    <ul style="margin: 0px;">
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Thiết kế phong cách Trung Hoa hiện đại, tươi trẻ (phù hợp tệp khách 20-35 tuổi).&nbsp;</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Đa dạng bàn vuông, bàn tròn. POSM đầy đủ với màn hình LED di động trước cửa, Lightbox, Standee, Biển vẫy, Cờ phướn, Tentcard A5 tại bàn.&nbsp;</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Menu in ấn dạng bìa da gáy còng sang trọng, layout hiện đại, hình món rõ ràng.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header dng-bg">
+                    <span>DAO NIU GUO</span>
+                    <span><br></span>
+                </div>
+                <div class="card-body">
+                    <p><strong>Nhân sự &amp; Phục vụ:</strong></p>
+                    <ul style="margin: 0px;">
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Có quy trình 7 bước phục vụ chuẩn&nbsp;</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Hỗ trợ nhúng bò cho khách hàng</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Hát và decor sinh nhật&nbsp;</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Nhân sự trực 3 bàn/1 phục vụ khi đến tham khảo dịch vụ, nhân viên từ nhãn Hutong, Isushi đã có kinh nghiệm phục vụ khách chu đáo, phản ứng nhanh khi phục vụ tuy nhiên cũng chưa đồng đều tại các chi nhánh, các lần trải nghiệm.</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Quản lý - Nhân viê&nbsp;chưa có hỏi thăm khách hàng dùng bữa đồng đều&nbsp;</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Hệ thống đặt bàn trực tiếp qua hotline và App The Golden Spoon</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Review Google có quà tặng là chè, tuy nhiên không có sự đồng nhất giữa các chi nhánh, không tặng trái cây cho khách khi vào bàn&nbsp;</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Có tặng băng sa, quầy nước chấm miễn phí, tráng miệng kem và các món ăn kèm tính tiền 39K</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Nhân viên được huấn luyện liên tục nhắc lại cụm từ <em>"bò tươi trong ngày"</em> để nhắc nhớ cho khách về chất lượng sản phẩm.</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Không có lễ tân</li>
+                    </ul>
+                    <p><strong>Quy trình vận hành:</strong></p>
+                    <ul style="margin: 0px;">
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Quy trình đặt bàn chủ yếu qua app App TGS and hotline.</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Tốc độ lên món nhanh. Món ăn được trình bày đẹp mắt, xếp thịt trên các công cụ dụng cụ (CCDC) kích thước lớn (như combo thịt bò lớn) để kích thích mạnh thị giác, tạo điểm chạm cho khách quay phim, chụp hình chia sẻ.</li>
+                    </ul>
+                    <p><strong>Không gian &amp; POSM:</strong></p>
+                    <ul>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Phong cách Trung Hoa truyền thống, chỉ có dạng bàn vuông, có phòng VIP riêng.&nbsp;</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">POSM trang bị màn hình LED di động chiếu các clip sản phẩm trực quan, Tentcard A5 tại mỗi bàn.&nbsp;</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Menu in ấn dạng lò xo A4 kiểu quán lẩu Trung Hoa truyền thống, tạo cảm giác gần gũi.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="analysis-box">
+            <div class="an-title">Đánh Giá Hiện Trạng Vận Hành</div>
+            <p><b>Dao Niu Guo</b>&nbsp;có thế mạnh về chất lượng nhân sự cốt lõi (nhân viên có kinh nghiệm) và tỷ lệ phục vụ tốt (3 bàn/NV), nhưng lại thiếu hụt các điểm chạm dịch vụ đầu/cuối (không lễ tân, tính phí món ăn kèm).</p><p><b>Tian Long</b> nhỉnh hơn về sự đa dạng kênh tiếp cận, sự hào phóng trong ưu đãi (miễn phí món kèm, tặng trái cây/bánh) và có lễ tân đón khách, nhưng lại gặp rủi ro lớn về chất lượng nhân sự (chủ yếu là part-time, phục vụ chậm, tỷ lệ quản lý bàn cao).&nbsp;</p>
+            
+            <div class="action-box">
+                <div class="action-title">Kế Hoạch Hành Động Của Tian Long ĐỂ CẢI THIỆN DỊCH VỤ</div>
+                <ul>
+                    <li style="margin: 0px; color: rgb(58, 58, 58);">Cả hai thương hiệu đều thiếu sự đồng bộ chất lượng giữa các chi nhánh và khâu chăm sóc, hỏi thăm khách hàng trong lúc dùng bữa còn rất yếu.</li><li style="margin: 0px;">Thị trường hiện tại đang cạnh tranh khá tốt về quy trình và vận hành dịch vụ, tuy nhiên vẫn còn khoảng trống lớn ở yếu tố “hospitality” – tức trải nghiệm cảm xúc, sự cá nhân hóa và khả năng tạo ấn tượng đặc biệt cho khách hàng. Đây sẽ là cơ hội để xây dựng lợi thế cạnh tranh khác biệt cho thương hiệu mới.</li><li>Nâng cấp trải nghiệm khách hàng bằng Triển khai bộ hành vi có chủ đích Tian Long.&nbsp;</li>
+                    <li>Nâng cấp quầy xốt, tráng miệng, thêm tủ mát bảo quản quầy line&nbsp;</li>
+                    <li>Tất cả NH đảm bảo khung giờ 10h00-21h00 luôn có Lễ tân chào đón khách&nbsp;</li>
+                    <li>Cần đẩy mạnh training giới thiệu về sản phẩm "Bò tươi trong ngày", tăng độ uy tín với khách hàng.&nbsp;</li>
+                    <li>Triển khai order QR code tại bàn, tăng tốc độ gọi món</li>
+                </ul>
+                <br>
+                <div class="action-title" style="color: rgb(212, 77, 14);">Kế Hoạch Hành Động Của Tian Long ĐỂ CẢI THIỆN KHÔNG GIAN</div>
+                <ul>
+                    <li>Nóng: các khu Bếp bị nóng, đã xin Ý kiến BGĐ, anh Hiệp đang có kế hoạch lắp máy lạnh trong bếp VC GP, DK,LM81, QT và SH LVS, NĐC, dự án là PVT đang chưa bàn giao nên đang khắc phục từ Dự án&nbsp;</li>
+                    <li>Điểm cộng cho DNG bởi những hình ảnh sản phẩm trực quan làm điểm chạm cho khách hàng dễ dàng nhận biết được các sản phẩm signature, do đó Tian Long cần tăng cường điểm chạm bằng hình ảnh: Học tập đối thủ ở cách sử dụng hình ảnh sản phẩm trực quan tại quán. Tăng cường các ấn phẩm POSM, đặc biệt là thiết kế tại khu vực bếp mở để thu hút khách hàng offline.&nbsp;</li>
+                    <li>Hình ảnh MKT, Dấu hiệu nhận diện cần đầu tư chỉnh chu: bảng vẫy (PVT), đèn tranh bảng hiệu(CH)&nbsp;</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="sec" id="sec-landscape">
+        <span class="eyebrow">02 • Market Landscape</span>
+        <h2 class="sec-title">Quy Mô &amp; Mạng Lưới Phân Bố</h2>
+        
+        <div class="comp-grid">
+            <div class="card">
+                <div class="card-header tl-bg">
+                    <span>TIAN LONG</span>
+                    <span>MARKET LEADER</span>
+                </div>
+                <div class="card-body">
+                    <p><strong>Vị thế &amp; Định vị:</strong> Hiện dẫn đầu thị trường phân khúc lẩu bò tươi Triều Châu với quy mô áp đảo hơn 33 nhà hàng trên toàn quốc.</p>
+                    <p><strong>Lợi thế mặt bằng:</strong> Sở hữu mạng lưới Shophouse đắc địa tại các vị trí trung tâm, nhận diện cao. Hệ thống Shophouse &amp; Mall tối ưu hình ảnh, POSM đồng bộ.</p>
+                    <p><strong>Mạng lưới phân bố:</strong></p>
+                    <ul>
+                        <li class="tl-li"><strong>Miền Bắc (17):</strong> Hà Nội (12), Hải Phòng (3), Thanh Hóa (1), Nghệ An (1).</li>
+                        <li class="tl-li"><strong>Miền Trung (02):</strong> Huế (1), Đà Nẵng (1).</li>
+                        <li class="tl-li"><strong>Miền Nam (13):</strong> TP.HCM (12), Nha Trang (1).</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header dng-bg">
+                    <span>DAO NIU GUO</span>
+                    <span>MARKET CHALLENGER</span>
+                </div>
+                <div class="card-body">
+                    <p><strong>Vị thế &amp; Chiến lược:</strong> Vai trò thách thức thị trường với quy mô 10 nhà hàng. Triển khai mở rộng thần tốc bằng cách chuyển đổi nhanh các mặt bằng kém hiệu quả từ hệ sinh thái Golden Gate nhằm tối ưu traffic sẵn có.</p>
+                    <p><strong>Hạn chế vận hành:</strong> Độ phủ chưa lớn, phụ thuộc nhiều vào mặt bằng Mall nằm xa trung tâm. Nhận diện mặt tiền dạng Shophouse còn hạn chế, chưa tối ưu hóa POSM để định hình rõ ràng concept thương hiệu.</p>
+                    <p><strong>Mạng lưới phân bố:</strong></p>
+                    <ul>
+                        <li class="dng-li"><strong>Miền Bắc (05):</strong> Hà Nội (2), Các tỉnh khác (3).</li>
+                        <li class="dng-li"><strong>Miền Nam (05):</strong> TP.Hồ Chí Minh (5).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="analysis-box">
+            <div class="an-title">Đánh Giá Tình Hình</div>
+            <p>Dao Nio Guo đang tập trung nguồn lực để tấn công trực diện vào thị trường Miền Nam, đặc biệt là đánh chiếm thị phần tại các Tỉnh Thành lớn trước Tian Long (ví dụ như thị trường Vũng Tàu).</p>
+            
+            <div class="action-box">
+                <div class="action-title">Kế Hoạch Hành Động Của Tian Long</div>
+                <ul>
+                    <li><b>Chiến dịch Local Digital Ads:</b> Triển khai quảng cáo đa kênh (Meta/TikTok Ads) thả ghim bán kính 5km xung quanh từng chi nhánh của Tian Long. Thiết kế nội dung và chương trình khuyến mãi riêng biệt (LSM) cho từng store để giữ chân và vợt lượng traffic tại chỗ.</li>
+                    <li><b>Định vị Local KOC/KOL:</b> Chuyển dịch ngân sách từ truyền thông mass sang việc booking các Creator/Reviewer có sức ảnh hưởng mạnh theo từng khu vực cụ thể.</li>
+                    <li><b>Định hình nhận thức Top-of-Mind: </b>Quy chuẩn checklist brief dành cho KOC. Nội dung trải nghiệm bắt buộc phải lồng ghép cụm từ định vị cốt lõi: <em>"Chuỗi nhà hàng lẩu bò tươi lớn nhất"</em> nhằm trực tiếp định hình nhận thức chất lượng, quy mô của Tian Long vào tâm trí khách hàng trước khi đối thủ kịp mở rộng.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="sec" id="sec-product">
+        <span class="eyebrow">03 • Product Experience</span>
+        <h2 class="sec-title">Sản Phẩm &amp; Câu Chuyện Thương Hiệu</h2>
+        
+        <div class="comp-grid">
+            <div class="card">
+                <div class="card-header tl-bg">
+                    <span>TIAN LONG</span>
+                    <span><br></span>
+                </div>
+                <div class="card-body">
+                    <p><strong>Sản phẩm:</strong></p>
+                    <ul style="margin: 0px;">
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Thịt bò tươi trong ngày, không hết chuyển qua ướp&nbsp;</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Sản phẩm trang trí chưa đẹp, không đồng đều tại các thời điểm, vẫn còn chưa chỉnh chu&nbsp;</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Các dòng lẩu đa dạng: lẩu cay Tian Long có 3 cấp độ, Colagen, Trứng muối, Thảo mộc, Cà chua, Trường Xuân có vị rõ ràng, đa dạng lựa chọn&nbsp;</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Chỉ có Thảo Điền có phòng thịt riêng, còn lại tập trung, thịt treo đa dạng, vòng xoay, khay 1m nổi bật, có hiệu ứng ánh sáng&nbsp;</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Cơ cấu combo linh hoạt phù hợp mọi đối tượng&nbsp;</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Tập trung vào lẩu, các món ăn chơi chỉ tập trung vào trẻ em&nbsp;</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Chỉ tập trung có các loại nước uống cá nhân&nbsp;</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Các sản phẩm mì chưa đa dạng, các dòng nội tạng phụ phẩm bò đầy đủ, tuy nhiên chưa có bán huyết vịt, nấm ĐTHT, mà có nấm bụng dê</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Nước chấm có nước tương vị vừa ăn, kết hơp với sa tế, sốt nấm tạo vị hài hòa vừa miệng&nbsp;</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Nguồn cung cấp sản phẩm chưa đồng đều về chất lượng tại các NH, Nhóm thịt hiếm như lõi rùa, gầu giòn, gù hòa về không đồng đều, đủ hàng giữa các nhà.</li>
+                    </ul>
+                    <p><strong>Điểm khác biệt thị trường:</strong> Tạo hình khay thịt đa dạng (như nhóm sản phẩm 1 mét bò Limo) nhằm kích thích mạnh mẽ thị giác. Cơ cấu combo linh hoạt, may đo cho cả nhóm khách nhỏ và lớn.</p>
+                    <p><strong>Storytelling &amp; Thông điệp:</strong></p>
+                    <ul>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Cam kết 100% thịt bò không cấp đông.&nbsp;</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Quy trình minh bạch qua mô hình bếp mở thái tay.&nbsp;</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Nước lẩu hầm xương 24 giờ cùng các loại thảo mộc quý hiếm. <em>Thông điệp: "Không chỉ là nơi thưởng thức lẩu bò tươi Triều Châu đúng chuẩn, mà còn là hành trình đánh thức Gu Sành của các Đồng Gu".</em></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header dng-bg">
+                    <span>DAO NIU GUO</span>
+                    <span><br></span>
+                </div>
+                <div class="card-body">
+                    <p><strong>Sản phẩm:</strong></p>
+                    <ul style="margin: 0px;">
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Thịt bò tươi trong ngày, không dùng hết chuyển về lại XCB&nbsp;</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Sản phẩm deco đẹp, do tận dụng ccdc từ các NH trong hệ thống như Hutong, Isushi&nbsp;</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Có 5 dòng lẩu: lẩu dầu cay, nấm, cà chua, thảo mộc, xuong hầm nếu so sánh với các vị lẩu trong GGG như Kichi, ManWah thì không khác biệt&nbsp;</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Phòng show thịt rất đẹp, hình ảnh ra món đẹp&nbsp;</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Hiện tại có 3 dòng combo&nbsp;</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Có các món nướng xiên, cơm, ăn chơi phù hợp cho mọi đối tượng&nbsp;</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Có các bình nước lớn, trà đá, đánh vào tâm lý tiết kiệm của KH&nbsp;</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Có các sản phẩm mì, miếng đa dạng, nồi tạng có món đạc trưng khách hay gọi là huyết vịt, nấm ĐTHT&nbsp;</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Có nước tương được đánh giá hơi đậm, xốt XO, xốt nấm ghi nhận giống Manwah&nbsp;</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Mạng lưới lớn, hàng hóa đảm bảo, đặc biệt bò tươi</li>
+                    </ul>
+                    <p><strong>Điểm khác biệt thị trường:</strong> Thiết kế các combo thịt bò tập trung vào chất lượng. Đặc biệt, các combo dành cho nhóm đông người trọn gói (bao gồm sẵn nước lẩu và đầy đủ đồ nhúng), giúp khách hàng dễ dàng ra quyết định chốt đơn nhanh chóng.</p>
+                    <p><strong>Storytelling &amp; Ý nghĩa:</strong></p>
+                    <ul>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Ý nghĩa thương hiệu lồng ghép trực tiếp vào tên gọi: Dao (刀 - Đao thái bò) - Niu (牛 - Ngưu/Bò) - Guo (锅 - Nồi nấu lẩu).&nbsp;</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Nhấn mạnh cam kết bò tươi trong ngày được mổ và sơ chế từ 4 giờ sáng.&nbsp;</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Tập trung vào bếp mở cắt thái tay trực tiếp hơn 10 phần thịt khác nhau để khách hàng được nhìn tận mắt.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="analysis-box">
+            <div class="an-title">Đánh Giá Tình Hình</div>
+            <p>Cả hai bên đều chọn Key Product là Bò tươi. Tuy nhiên, <b><i>Dao Niu Guo đang có lợi thế thông qua việc định hình tên thương hiệu và tập trung trình diễn kỹ thuật cắt thịt trực tiếp từ khối bò lớn tại quầy để tạo visual thu hú</i></b><i><b>t</b></i>. Xét về trải nghiệm thực tế, Dao Niu Guo đang tạo cảm giác nhỉnh hơn về hình thức trực quan nhờ sự nhất quán tuyệt đối giữa tên gọi và hành động thực tế tại điểm bán.</p>
+            
+            <div class="card-body">
+                <div class="action-box">
+                    <div class="action-title">Kế Hoạch Hành Động Của Tian Long</div>
+                    <ul>
+                        <li>Nâng cấp tay nghề Thớt: Trang bị dao sau 6 tháng với các dao mòn, bảo quản bò cách mới - wrap + khăn trắng không dệt)&nbsp;</li>
+                        <li>Thêm món ăn mới đa dạng: nhóm mì, nhóm nấm, nước uống dạng bình lớn Nâng cấp CCDC ra món (món đặc biệt)&nbsp;</li>
+                        <li>CBĐC cần sát sao tuân thủ, không tồn nhiều quá 20% qua đêm&nbsp;</li>
+                        <li>Phòng Cung ứng, BTT đảm bảo nguồn hàng đáp ứng 100% nhu cầu đặt hàng, kế hoạch đặt hàng, nhập và bù hàng chất lượng trước 12h mỗi ngày</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sec" id="sec-pricing">
+        <span class="eyebrow">04 • PRICE STRATEGY</span>
+        <h2 class="sec-title">Chiến Lược Giá</h2>
+        
+        <div class="comp-grid">
+            <div class="card">
+                <div class="card-header tl-bg">
+                    <span>TIAN LONG</span>
+                    <span>VALUE FOR MONEY</span>
+                </div>
+                <div class="card-body">
+                    <p><strong>Chỉ số trung bình:</strong></p>
+                    <ul style="margin: 0px;">
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Chi tiêu trung bình (TA): 350K - 370K/người.&nbsp;</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Giá trị trung bình hóa đơn (AOV): 1.1 Triệu - 1.2 Triệu/bill.&nbsp;</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Nhóm khách đi 2 người chiếm cốt lõi (64%).</li>
+                    </ul>
+                    <p><strong>Giá món lẻ (Alacarte):</strong></p>
+                    <ul style="margin: 0px;">
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Nhóm thịt bò: 99K-145K&nbsp;</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Nội tạng: 95K-135K&nbsp;</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Hải sản: 159K-249K&nbsp;</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Hàng viên thủ công: 60K-129K&nbsp;</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Món ăn kèm: 20K-40K</li>
+                    </ul>
+                    <p><strong>Cơ cấu Combo:</strong></p>
+                    <ul>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Menu full-course dao động từ 588K - 1.5 Triệu. Định giá theo chiến lược Value-for-money</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Giá món không rẻ nhưng định lượng sản phẩm lớn, tối ưu cho nhóm đi đông người. Tuy nhiên, các món nhúng kèm theo có khoảng trần giá cao (lên tới 109K), chưa dễ tiếp cận và khó Upsell nhóm nhỏ</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header dng-bg">
+                    <span>DAO NIU GUO</span>
+                    <span>TRAFFIC DRIVER STRATEGY</span>
+                </div>
+                <div class="card-body">
+                    <p><strong>Chỉ số trung bình:</strong></p>
+                    <ul style="margin: 0px;">
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Chi tiêu trung bình (TA): 320K - 350K/người.&nbsp;</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Giá trị trung bình hóa đơn (AOV): bám đuổi ở mức 1.2 Triệu/bill.</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Nhóm khách đi 2 người chiếm tỷ lệ 65% - 70%.</li>
+                    </ul>
+                    <p><strong>Giá món lẻ (Alacarte):</strong></p>
+                    <ul style="margin: 0px;">
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Thịt bò ướp xốt: từ 79K</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Thịt bò tươi: từ 99K&nbsp;</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Nội tạng: 79K-119K</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Hải sản: 120K</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Viên thủ công: 79K-89K&nbsp;</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Viên đông lạnh: 19K-49K&nbsp;</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Ăn kèm: 39K-59K</li>
+                    </ul>
+                    <p><strong>Cơ cấu Combo:</strong></p>
+                    <ul>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Menu full-course (bao gồm sẵn nước lẩu và đồ nhúng) chỉ từ 519K - 749K</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);">Áp dụng chiến lược giá hợp lý, chủ động chia nhỏ định lượng để có mức giá cạnh tranh nhằm mục đích kéo traffic và tối ưu hóa theo quy mô nhóm</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="analysis-box">
+            <div class="an-title">Đánh Giá Tình Hiện Trạng</div>
+            <p>Cả hai thương hiệu đều có tệp khách đi 2 người chiếm tỷ lệ cốt lõi. Tuy nhiên, Dao Niu Guo thiết kế các gói combo full-course giá rẻ (519K-749K) không bao gồm các món phụ, đánh trúng tâm lý thích sự tinh gọn của nhóm nhỏ. Khi khách đã vào quán, nhờ hệ thống các món nhúng lẩu kèm theo có mức giá mồi rất rẻ (như viên đông lạnh từ 19K), DNG thực hiện upsell vô cùng dễ dàng. Điều này giải thích vì sao giá món lẻ của DNG thấp hơn hẳn, TA thấp hơn nhưng chỉ số AOV lại bám đuổi ngang ngửa Tian Long.</p>
+            
+            <div class="action-box">
+                <div class="action-title">Kế Hoạch Hành Động Của Tian Long</div>
+                <ul>
+                    <li><b>Cấu trúc lại giá nhóm món phụ:</b> Chủ động chia nhỏ định lượng hoặc tạo ra các nửa khẩu phần (half-portion) để đưa mức giá của các món phụ về khoảng cạnh tranh hơn, giúp nhân viên tại quán dễ dàng upsell.</li>
+                    <li><b>Tối ưu hóa hình thức khuyến mãi: </b>Duy trì các gói combo để thu hút khách hàng hiện tại. Chuyển hướng chiến thuật khuyến mãi từ giảm giá tiền trực tiếp sang việc tặng kèm các món Signature độc quyền nhằm bảo vệ biên lợi nhuận và giá trị thương hiệu.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="sec" id="sec-promotions">
+        <span class="eyebrow">05 • Promotions</span>
+        <h2 class="sec-title">Chương Trình Khuyến Mãi</h2>
+        
+        <div class="comp-grid">
+            <div class="card">
+                <div class="card-header tl-bg">
+                    <span>TIAN LONG</span>
+                    <span>CAMPAIGNS &amp; OFFERS</span>
+                </div>
+                <div class="card-body">
+                    <p><strong>Tổng quan chiến lược:</strong> Tập trung vào các chiến dịch Performance thông qua hình thức đặt bàn trước (Hotline/Fanpage) để nhận ưu đãi.&nbsp;</p>
+                    <ul>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);"><b>Value Layer: </b>30% off cho các combo Tâm Giao, Hạ Thanh cho các ngày trong tuần</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);"><b>Chương trình ưu đãi theo thời điểm (LTO):</b>&nbsp;Ưu đãi theo từng thời điểm hoặc sản phẩm mới theo mùa vụ VD: Phú Qúy Mùa Hè promote nhóm bò ướp xốt</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);"><b>Chương trình khai trương (NSO):</b> Tặng 01 khay bò Limooo cho nhóm 4 / 01 phần bò 99K cho nhóm 2</li>
+                        <li class="tl-li" style=""><b>Chương trình tại từng khu vực (LSM):</b> Giảm 10% - 15% tổng bill cho thành viên/cư dân cận kề điểm bán để hút traffic địa phương.&nbsp;&nbsp;</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);"><b>Aladdin Rewards</b> với ưu đãi theo hạng thẻ.</li>
+                        <li class="tl-li" style="color: rgb(58, 58, 58);">Thứ Ba hàng tuần ưu đãi <b>15% off ngày hội thành viên</b></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header dng-bg">
+                    <span>DAO NIU GUO</span>
+                    <span>OFFLINE EXPERIENTIAL PROMO</span>
+                </div>
+                <div class="card-body">
+                    <p><strong>Tổng quan chiến lược:</strong> Ngoài chương trình khuyến mãi NSO đã đóng gói cho các nhà hàng mới, DNG không lạm dụng giảm giá đại trà. Chỉ chạy các chương trình kích cầu nhẹ vào mùa thấp điểm. Đặc biệt, các CTKM thường được xử lý và áp dụng trực tiếp tại nhà hàng (Offline) để tối ưu hóa tỷ lệ chuyển đổi thực tế.&nbsp;</p>
+                    <ul>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);"><b>Chương trình khai trương (NSO): </b><br>- Áp dụng ưu đãi giảm ngay 15% tổng hóa đơn cho khách hàng đặt bàn trước. <br>- Tặng kèm Combo Tam Phẩm cho nhóm từ 5 người trở lên khi thực hiện check-in combo sản phẩm tại nhà hàng. <br>- Activation: Khách hàng tham gia trò chơi phi đao tại quán, phi trúng phần thịt bò nào sẽ được tặng ngay phần thịt bò đó. Chiến thuật này trực tiếp hiện thực hóa chữ "Đao" trong tên thương hiệu và tạo không khí náo nhiệt.</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);"><b>Chương trình tại từng khu vực (LSM)</b>&nbsp;<br>- Khu vực Vũng Tàu: Giảm từ 10% - 15% tổng hóa đơn cho nhóm khách đi 5 hoặc 10 người nhằm chủ động thu hút tệp khách đoàn, khách du lịch. <br>- Khu vực Lotte Mart Phú Thọ (TP.HCM): Giảm 10% cho khách hàng là cư dân.</li>
+                        <li class="dng-li" style="color: rgb(58, 58, 58);"><b>Chương trình ưu đãi theo thời điểm (LTO):</b> Kích cầu khung giờ vắng và mùa thấp điểm: <br>- Trưa: Set SONG VIÊN giá 559K (Giá gốc 799K), chia ra chỉ khoảng 279K/người để lấp đầy công suất khung giờ trưa vắng khách. <br>- Mùa trũng sale / Dịp đặc biệt: Áp dụng linh hoạt các chương trình như "Đi 2 tặng 1", giảm trực tiếp 10% menu đồ ăn.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="analysis-box">
+            <div class="an-title">Đánh Giá Tình Hiện Trạng Khuyến Mãi</div>
+            <p>Cách làm Promotion của Dao Niu Guo mang tính chất thu hút tầng phễu trên (Top-funnel) thông qua các hoạt động trải nghiệm offline tại điểm bán và kích cầu trực tiếp để kéo khách vãng lai nhanh.</p>
+        </div>
+    </div>
+
+    <div class="sec" id="sec-marcom">
+        <span class="eyebrow">06 • Marcom Channels</span>
+        <h2 class="sec-title">Kênh Truyền Thông</h2>
+        
+        <div class="comp-grid">
+            <div class="card">
+                <div class="card-header tl-bg">
+                    <span>TIAN LONG</span>
+                    <span>SOCIAL CHANNELS BREAKDOWN</span>
+                </div>
+                <div class="card-body">
+                    <div class="sub-channel">
+                        <span class="channel-label">Facebook (Kênh chính)</span>
+                        <ul>
+                            <li class="tl-li">Đóng vai trò chủ lực thể hiện sâu sắc định vị thông điệp thương hiệu.</li>
+                            <li class="tl-li">Sản xuất các tuyến bài chuyên sâu lý giải lý do sản phẩm cốt lõi (nguồn gốc thịt bò tươi, quy chuẩn nước lẩu thảo mộc, viên bò thủ công quyết định vị sành).</li>
+                            <li class="tl-li">Tập trung đẩy mạnh tuyến content khai trương (NSO) tạo độ mới và truyền thông câu chuyện cốt lõi "Ăn Tươi - Sống Sành".</li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-channel">
+                        <span class="channel-label">TikTok</span>
+                        <ul>
+                            <li class="tl-li">Chưa phải kênh cốt lõi của thương hiệu, hiện chưa xây dựng được tuyến nội dung đủ mạnh và nhất quán.</li>
+                            <li class="tl-li">Chủ yếu reup các đoạn video nội dung review ngắn từ Fanpage chuyển sang.</li>
+                            <li class="tl-li">Sử dụng kênh để bổ trợ đẩy các chương trình ưu đãi thời điểm (LTO) hoặc combo giá rẻ nhằm kích thích chuyển đổi lượt đặt bàn nhanh.</li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-channel">
+                        <span class="channel-label">Threads</span>
+                        <ul>
+                            <li class="tl-li">Có page nhưng chưa triển khai tuyến nội dung tương tác trên nền tảng này.</li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-channel">
+                        <span class="channel-label">Instagram</span>
+                        <ul>
+                            <li class="tl-li">Đóng vai trò vệ tinh hình ảnh, chủ yếu reup các hình ảnh thiết kế chất lượng cao từ Facebook Fanpage sang để duy trì sự hiện diện visual với tệp khách trẻ.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header dng-bg">
+                    <span>DAO NIU GUO</span>
+                    <span>OMNICHANNEL BREAKDOWN</span>
+                </div>
+                <div class="card-body">
+                    <div class="sub-channel">
+                        <span class="channel-label">Facebook</span>
+                        <ul>
+                            <li class="dng-li">Đóng vai trò thuần túy là kênh cung cấp thông tin chính thống cho khách hàng.</li>
+                            <li class="dng-li">Nội dung bài viết tập trung tối đa vào mục đích cập nhật địa điểm cơ sở, thông báo các chương trình ưu đãi và điều hướng kéo khách đặt bàn trực tiếp.</li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-channel">
+                        <span class="channel-label">TikTok (Mũi nhọn định vị)</span>
+                        <ul>
+                            <li class="dng-li">Được xác định là kênh mũi nhọn chiến lược để xây dựng lòng tin thương hiệu trực quan.</li>
+                            <li class="dng-li">Xây dựng tuyến nội dung dài kỳ tập trung xoay quanh hình ảnh nhân vật Quản lý chuỗi nhà hàng DNG để tạo sự gần gũi, cam kết chất lượng.</li>
+                            <li class="dng-li">Đẩy mạnh booking tập KOC review phổ thông (Food Reviewers, Lifestyle Creators) đi ăn theo nhóm để kích thích FOMO diện rộng.</li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-channel">
+                        <span class="channel-label">Threads</span>
+                        <ul>
+                            <li class="dng-li">Chủ động khai thác rất sớm để tiếp cận tệp khách hàng Gen Z và tệp Fan Idol trẻ tuổi.</li>
+                            <li class="dng-li">Đội ngũ Marcom trực tiếp phản hồi, xử lý nhanh chóng các bài đăng review khen chê thực tế của thực khách trên nền tảng này để quản trị thương hiệu.</li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-channel">
+                        <span class="channel-label">Instagram</span>
+                        <ul>
+                            <li class="dng-li">Không được đầu tư ngân sách Marcom hay lên kế hoạch nội dung riêng biệt.</li>
+                            <li class="dng-li">Chỉ dừng lại ở mức độ reup các hình ảnh visual nổi bật món ăn và thông tin ưu đãi từ các chiến dịch lớn sang.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="analysis-box">
+            <div class="an-title">Đánh Giá Tình Hình &amp; So Sánh Marcom</div>
+            <p><strong>Điểm mạnh của DNG:</strong>&nbsp;Hệ thống kênh số của DNG tập trung phục vụ hai mục đích lớn: Chạy Branding cho các cơ sở mới khai trương (NSO) và truyền thông tổng quan về tính chất sản phẩm.&nbsp;</p>
+            <p><strong>Điểm yếu của DNG:</strong> Hệ thống Marcom Digital thiếu đi chiều sâu về câu chuyện thương hiệu và hoàn toàn thiếu năng lực chạy Retargeting (quảng cáo bám đuổi) dựa trên dữ liệu khách hàng cũ để tối ưu hóa vòng đời khách hàng (LTV).</p>
+        </div>
+    </div>
+
+    <div class="sec" id="sec-tows">
+        <span class="eyebrow">07 • Strategic Planning</span>
+        <h2 class="sec-title">Chiến Lược TOWS Matrix (Phần của Marketing)</h2>
+        
+        <div class="tows-grid">
+            <div class="tows-cell s-cell">
+                <h4>STRENGTHS (S) - Điểm mạnh cốt lõi</h4>
+                <ul>
+                    <li><strong>Dẫn đầu quy mô:</strong> Chuỗi lớn nhất phân khúc với hơn 30 nhà hàng toàn quốc, tiên phong định hình concept lẩu bò tươi.</li>
+                    <li><strong>Uy tín thương hiệu:</strong> Có tệp khách hàng ổn định, uy tín cao nhờ hợp tác chiến lược với các brand lớn.</li>
+                    <li><strong>Tuyến nội dung sâu:</strong> Khai thác tốt nội dung từ nguồn gốc bò, quy chuẩn sơ chế đến trải nghiệm thực tế.</li>
+                    <li><strong>Visual hiện đại:</strong> Nhận diện trẻ, sáng, hợp thời đại, tạo sự khác biệt vượt trội so với vibe Triều Châu truyền thống của đối thủ.</li>
+                </ul>
+            </div>
+
+            <div class="tows-cell w-cell">
+                <h4>WEAKNESSES (W) - Điểm yếu nội tại</h4>
+                <ul>
+                    <li><strong>Chất lượng chưa đồng nhất:</strong> Quy chuẩn về chất lượng món ăn và dịch vụ chưa đồng đều tuyệt đối giữa các chi nhánh.</li>
+                    <li><strong>Thiếu cụ thể hóa:</strong> Chưa cụ thể hóa được các tiêu chuẩn và bằng chứng thực tế của chữ "Sành" lên mạng xã hội để khách hàng mass phân biệt rõ với đối thủ.</li>
+                    <li><strong>CTA phụ thuộc giảm giá:</strong> Các hoạt động kêu gọi hành động (CTA) online vẫn bị phụ thuộc nhiều vào việc chạy ưu đãi trực tiếp.</li>
+                </ul>
+            </div>
+
+            <div class="tows-cell o-cell">
+                <h4>OPPORTUNITIES (O) - Cơ hội thị trường</h4>
+                <ul>
+                    <li><strong>Khoảng trống Educate khách hàng:</strong> Chưa thương hiệu nào định nghĩa cụ thể hóa sự khác biệt giữa lẩu bò tươi Triều Châu với lẩu bò đông lạnh.</li>
+                    <li><strong>Đà tăng trưởng của Concept:</strong> Mô hình lẩu bò tươi đang trên đà phát triển mạnh, hành vi quyết định trải nghiệm của khách hàng phụ thuộc nhiều vào các bài review (UGC).</li>
+                    <li><strong>Đối thủ DNG còn bỏ ngỏ phần Branding:</strong> DNG mới tập trung đẩy mạnh tốc độ phủ điểm và khuyến mãi kéo traffic, chưa tập trung đầu tư xây dựng chiều sâu về thương hiệu.</li>
+                </ul>
+            </div>
+
+            <div class="tows-cell t-cell">
+                <h4>THREATS (T) - Thách thức cạnh tranh</h4>
+                <ul>
+                    <li><strong>Năng lực sao chép nhanh:</strong> Đối thủ DNG có khả năng sao chép nhanh các tuyến nội dung truyền thông cốt lõi (như bò tươi thái tay, bò tươi trong ngày).</li>
+                    <li><strong>Chi thuật giá rẻ:</strong> DNG dồn lực đánh mạnh vào các chương trình giảm giá sâu, trực tiếp thu hút tệp khách hàng trẻ nhạy cảm về giá.</li>
+                    <li><strong>Lợi thế hệ sinh thái lớn:</strong> DNG đóng gói mô hình nhanh, tối ưu chi phí hạ tầng và traffic tốt nhờ bệ đỡ vững chắc từ hệ sinh thái Golden Gate.</li>
+                </ul>
+            </div>
+
+            <div class="tows-cell strategy-cell">
+                <h4>Chiến lược Tấn công &amp; Định hình Thị trường (S-O)</h4>
+                <p><em>*Tận dụng cơ hội thị trường lẩu bò tươi đang bùng nổ nhưng chưa có brand nào thiết lập tiêu chuẩn sản phẩm rõ ràng. Đây là cơ hội để Market Leader làm chủ cuộc chơi giáo dục nhận thức khách hàng.</em></p>
+                <ul>
+                    <li><strong>&nbsp;Chiến lược định lượng tiêu chuẩn Sành:</strong> Tận dụng trục định vị độc quyền để định nghĩa lại tiêu chuẩn ăn lẩu bò tươi đúng chuẩn cho toàn thị trường bằng video ngắn chất lượng cao (bằng chứng về kết cấu bò viên thủ công, nước lẩu thảo mộc hầm 24h, kỹ thuật thái tay và thử thách lật đĩa thịt không rơi).</li>
+                    <li><strong>&nbsp;Đa dạng hóa phễu tiếp cận:</strong> Mở rộng sự hiện diện của thương hiệu lên các nền tảng nội dung xu hướng để gia tăng bằng chứng truyền thông (Social Proof) và tối ưu hóa uy tín tổng thể cho toàn chuỗi.</li>
+                </ul>
+            </div>
+
+            <div class="tows-cell strategy-cell">
+                <h4>Chiến lược Số hóa Trải nghiệm &amp; Đồng bộ Thương hiệu (W-O)</h4>
+                <ul>
+                    <li><strong>&nbsp;Cụ thể hóa thuộc tính:</strong> Đưa khái niệm "Sành" từ trừu tượng thành các tuyến nội dung thực tế, dễ ứng dụng đối với thực khách (hướng dẫn pha xốt chấm signature, cách nhúng thịt theo số giây tiêu chuẩn cho từng bộ phận), đồng thời thiết lập các kênh phản hồi trực tiếp để thấu hiểu cộng đồng khách hàng có gu.</li>
+                </ul>
+            </div>
+
+            <div class="tows-cell strategy-cell">
+                <h4>Chiến lược Đánh chặn &amp; Phòng thủ Quy mô (S-T)</h4>
+                <p><em>*Đối phó với năng lực sao chép nhanh của DNG và lợi thế hạ tầng, traffic từ hệ sinh thái Golden Gate.</em></p>
+                <ul>
+                    <li><strong>&nbsp;Chiến dịch Local Ads:</strong> Sử dụng lợi thế quy mô chuỗi để triển khai kỹ thuật quảng cáo thả ghim bán kính xung quanh các điểm bán của đối thủ tại khu vực trọng điểm nhằm đánh chặn và thu hút tệp khách hàng tiềm năng tại chỗ.</li>
+                    <li><strong>&nbsp;Phân vai kênh truyền thông để tối ưu CAC &amp; LTV:</strong> Định vị TikTok làm kênh tạo độ phủ đầu phễu (Top-funnel). Chuyển dịch ngân sách chủ lực sang Meta để khai thác tệp data khách hàng sẵn có, chạy quảng cáo bám đuổi (Retargeting) theo vòng lặp 7-14 ngày nhằm tối ưu hóa chi phí thu hút khách hàng (CAC) và kéo dài vòng đời khách hàng (LTV).</li>
+                </ul>
+            </div>
+
+            <div class="tows-cell strategy-cell">
+                <h4>Chiến lược Quản trị Rủi ro &amp; Chuẩn hóa Hệ thống (W-T)</h4>
+                <ul>
+                    <li><strong>&nbsp;Bảo vệ trục giá trị:</strong> Giữ nguyên khung giá các gói combo alacarte hiện tại trước chiến thuật giá rẻ của đối thủ, chuyển hướng kích thích quyết định chốt đơn của khách hàng bằng cách gia tăng giá trị cảm nhận thực tế.</li>
+                    <li><strong>&nbsp;Đồng bộ hóa trải nghiệm On-to-Off:</strong> Chuẩn hóa quy trình dịch vụ và tiêu chuẩn sản phẩm đồng đều giữa các chi nhánh. Đào tạo hướng dẫn lồng ghép các đặc tính cạnh tranh của sản phẩm vào quy trình phục vụ tại bàn của nhân viên, kết hợp đồng bộ hóa toàn bộ ấn phẩm POSM tại điểm bán.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+</body></html>
